@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>PackKaro — Free Hinglish Packaging Pack for Creators</title>
+<meta name="description" content="100% free Hinglish title generator, packaging checklist, description and tag builder, thumbnail preview, hook checker and monetisation calculator for Indian creators. No login, no paywall, no credits, no watermark." />
+<meta name="keywords" content="hinglish title generator, hindi title generator, free youtube title tool india, tag generator hindi, monetisation calculator" />
+<meta property="og:title" content="PackKaro — Free Hinglish Packaging Pack for Creators" />
+<meta property="og:description" content="100% free Hinglish title generator, packaging checklist, description and tag builder, thumbnail preview, hook checker and monetisation calculator for Indian creators. No login, no paywall, no credits, no watermark." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PackKaro — Hinglish Packaging Pack", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "description": "100% free Hinglish title generator, packaging checklist, description and tag builder, thumbnail preview, hook checker and monetisation calculator for Indian creators. No login, no paywall, no credits, no watermark."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+/* PackKaro design system — CSS custom properties, light + dark */
+:root{
+  --bg:#f4f5fb; --surface:#ffffff; --surface2:#eef0fa; --ink:#171a2e; --muted:#5b6080;
+  --line:#dde1f2; --brand:#ff6a1a; --brand-ink:#ffffff; --brand-soft:#fff0e6;
+  --teal:#0b8a6f; --teal-soft:#e2f5ef; --red:#c93a3a; --red-soft:#fdecec;
+  --gold:#b7791f; --gold-soft:#fdf3dd; --radius:16px; --radius-s:11px;
+  --shadow:0 10px 30px rgba(23,26,46,.08);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d0f1c;--surface:#161a30;--surface2:#1e2342;--ink:#f2f3ff;--muted:#a6abd0;
+  --line:#2a3060;--brand:#ff7d33;--brand-soft:#33200f;--teal:#2fd3a8;--teal-soft:#0d2f28;
+  --red:#ff8a8a;--red-soft:#3a1717;--gold:#f2c14e;--gold-soft:#33290d;--shadow:0 10px 30px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px 64px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+
+/* Header strip (tool-first, no landing wall) */
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:18px 0 6px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+.logo-mark{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.15rem;font-weight:800}
+.free-pill{background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.82rem;padding:7px 12px;border-radius:999px}
+.hero{padding:10px 0 4px}
+.hero h1{font-size:clamp(1.55rem,5.2vw,2.5rem);line-height:1.15;margin:6px 0 8px;letter-spacing:-.025em}
+.hero h1 .hl{color:var(--brand)}
+.hero p{color:var(--muted);margin:0 0 6px;max-width:62ch}
+.free-line{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.free-line span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:16px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 4px;font-size:1.18rem;letter-spacing:-.01em}
+.card .sub{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.step-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:.85rem;margin-right:8px;vertical-align:-6px}
+label.f{display:block;font-weight:700;font-size:.9rem;margin:12px 0 6px}
+label.f small{font-weight:500;color:var(--muted)}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:var(--radius-s);padding:11px 13px;min-height:44px}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.seg{display:flex;background:var(--surface2);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;border-radius:9px;font-weight:700;padding:9px 4px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.btn{border:0;border-radius:12px;padding:12px 20px;font-weight:800;background:var(--brand);color:var(--brand-ink);font-size:1rem;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.big{width:100%;padding:15px;font-size:1.05rem;margin-top:16px}
+.btn.ghost{background:var(--surface2);color:var(--ink)}
+.btn.small{padding:8px 14px;font-size:.88rem;border-radius:10px}
+.btn.danger{background:var(--red-soft);color:var(--red)}
+.copy-btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 12px;font-weight:700;font-size:.82rem;min-height:36px;white-space:nowrap}
+.copy-btn:hover{border-color:var(--brand);color:var(--brand)}
+.hint{font-size:.85rem;color:var(--muted)}
+.err{color:var(--red);font-weight:600;font-size:.9rem;margin-top:8px}
+.empty{border:1.5px dashed var(--line);border-radius:var(--radius-s);padding:18px;text-align:center;color:var(--muted);margin-top:14px}
+
+/* Title variants */
+.group-label{font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin:18px 0 8px}
+.title-card{border:1px solid var(--line);border-radius:var(--radius-s);padding:12px 14px;margin-bottom:9px;background:var(--bg)}
+.title-card.chosen{border-color:var(--teal);background:var(--teal-soft)}
+.title-row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.title-text{font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.title-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.chip{font-family:var(--mono);font-size:.72rem;background:var(--surface2);border-radius:999px;padding:3px 9px}
+.chip.warn{background:var(--gold-soft);color:var(--gold)}
+.chip.ok{background:var(--teal-soft);color:var(--teal)}
+.phone{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start}
+.phone .thumb-ph{flex:0 0 86px;height:48px;border-radius:8px;background:linear-gradient(135deg,var(--brand),#ffb03a);display:grid;place-items:center;color:#fff;font-weight:800;font-size:.62rem;text-align:center;padding:2px}
+.phone .pv{font-size:.86rem;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.phone .pv small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* Checklist */
+.check-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check-item:last-child{border-bottom:0}
+.check-ico{flex:0 0 28px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.check-ico.pass{background:var(--teal-soft);color:var(--teal)}
+.check-ico.fix{background:var(--gold-soft);color:var(--gold)}
+.check-ico.done{background:var(--teal);color:#fff}
+.check-body{flex:1;min-width:0}
+.check-body b{display:block}
+.check-body span{color:var(--muted);font-size:.88rem}
+.ready-bar{height:10px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+.ready-fill{height:100%;background:var(--teal);border-radius:999px;transition:width .35s}
+.mark-btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 11px;font-weight:700;font-size:.8rem;min-height:36px;white-space:nowrap}
+.mark-btn[aria-pressed=true]{background:var(--teal-soft);color:var(--teal);border-color:var(--teal)}
+
+.output{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.94rem;margin-top:12px}
+.out-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.out-head b{font-size:.95rem}
+.counter{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.counter.over{color:var(--red);font-weight:700}
+.note{background:var(--gold-soft);border-radius:var(--radius-s);padding:12px 14px;font-size:.9rem;margin-top:14px}
+.note.teal{background:var(--teal-soft)}
+
+/* Thumbnail preview */
+.thumb-sizes{display:grid;grid-template-columns:1.6fr 1fr .8fr;gap:14px;align-items:start;margin-top:14px}
+@media(max-width:640px){.thumb-sizes{grid-template-columns:1fr 1fr}}
+.thumb-box img{width:100%;border-radius:10px;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--surface2)}
+.thumb-box figcaption{font-size:.78rem;color:var(--muted);margin-top:5px;font-weight:600}
+figure{margin:0}
+
+/* Timer */
+.timer{font-family:var(--mono);font-size:2.6rem;font-weight:700;text-align:center;padding:8px 0}
+.timer.over{color:var(--red)}
+.timer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* Monetisation + audit */
+.tier{border:1px solid var(--line);border-radius:var(--radius-s);padding:14px;margin-top:10px;background:var(--bg)}
+.tier.ok{border-color:var(--teal);background:var(--teal-soft)}
+.tier b{font-size:1rem}
+.tier ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-s);padding:12px}
+.stat .v{font-family:var(--mono);font-size:1.25rem;font-weight:700}
+.stat .k{font-size:.78rem;color:var(--muted);font-weight:600}
+
+details.faq{border-bottom:1px solid var(--line);padding:4px 0}
+details.faq summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
+details.faq p{color:var(--muted);margin:0 0 14px}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px;text-align:center}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.nav-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.nav-chips a{color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.85rem;font-weight:700;min-height:36px;display:inline-flex;align-items:center}
+.thumb-sizes[hidden]{display:none}
+/* Direct-use first screen on phones: tool above the fold, no landing wall */
+@media(max-width:640px){
+  .top{padding:12px 0 0}
+  .hero{padding:4px 0 0}
+  .hero h1{font-size:1.32rem;margin:4px 0 4px}
+  .hero p{font-size:.9rem}
+  .free-line,.nav-chips{display:none}
+  .card{padding:14px;margin-top:12px}
+  .btn.big{margin-top:12px;padding:14px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><span class="logo-mark" aria-hidden="true">P</span> PackKaro</div>
+    <span class="free-pill">100% FREE · No login · No paywall</span>
+  </header>
+
+  <section class="hero">
+    <h1>Video ready hai? Ab <span class="hl">title, description aur tags</span> bhi ready karo — free mein.</h1>
+    <p>Type your video topic, pick Hinglish / Hindi / English, tap Generate. You get a full packaging pack in under 30 seconds. Beginner-friendly, simple words.</p>
+    <div class="free-line" aria-label="Free features">
+      <span>✓ Every feature unlocked</span><span>✓ No signup</span><span>✓ No credits</span>
+      <span>✓ No watermark</span><span>✓ No API key</span><span>✓ Works on phone</span>
+    </div>
+    <nav class="nav-chips" aria-label="Tools">
+      <a href="#pack">Title Pack</a><a href="#checklist">Checklist</a><a href="#description">Description</a>
+      <a href="#tags">Tags</a><a href="#thumbnail">Thumbnail</a><a href="#hook">Hook</a>
+      <a href="#money">Monetisation</a><a href="#audit">Channel Audit</a>
+    </nav>
+  </section>
+
+  <main>
+  <!-- 1. TITLE PACK -->
+  <section class="card" id="pack">
+    <h2><span class="step-num">1</span>Make my title pack</h2>
+    <p class="sub">Example topic: <i>mobile se video editing</i> · <i>ghar par chai banana</i> · <i>Class 12 physics revision</i></p>
+    <label class="f" for="topic">Your video topic <small>(what is the video about?)</small></label>
+    <input type="text" id="topic" placeholder="e.g. mobile se video editing" autocomplete="off" />
+    <label class="f" id="lang-label">Title language</label>
+    <div class="seg" role="group" aria-labelledby="lang-label">
+      <button type="button" data-lang="hinglish" aria-pressed="true">Hinglish</button>
+      <button type="button" data-lang="hindi" aria-pressed="false">हिंदी</button>
+      <button type="button" data-lang="english" aria-pressed="false">English</button>
+    </div>
+    <button class="btn big" id="generate" type="button">Generate my free pack →</button>
+    <div class="grid3">
+      <div>
+        <label class="f" for="niche">Channel niche <small>(optional)</small></label>
+        <select id="niche"></select>
+      </div>
+      <div>
+        <label class="f" for="channel">Channel name <small>(optional)</small></label>
+        <input type="text" id="channel" placeholder="e.g. DivyBlox" autocomplete="off" />
+      </div>
+      <div>
+        <label class="f" for="thumbtext">Thumbnail text <small>(2–4 words, optional)</small></label>
+        <input type="text" id="thumbtext" placeholder="e.g. SIRF 5 MINUTE!" autocomplete="off" />
+      </div>
+    </div>
+    <p class="err" id="topic-err" hidden>Please type your video topic first — one line is enough.</p>
+    <div id="titles-out">
+      <div class="empty">Your 16 title ideas will appear here, grouped by formula, with a mobile preview showing exactly what viewers see.</div>
+    </div>
+  </section>
+
+  <!-- 2. CHECKLIST -->
+  <section class="card" id="checklist">
+    <h2><span class="step-num">2</span>Packaging checklist</h2>
+    <p class="sub">Honest pass / fix checks with reasons. No fake 0–100 SEO score — nobody can promise ranking, and we will not pretend.</p>
+    <label class="f" for="chosen-title">Your chosen title <small>(tap “Use this” on any title above, or type your own)</small></label>
+    <input type="text" id="chosen-title" placeholder="Your final title will come here" autocomplete="off" />
+    <div class="ready-bar" aria-hidden="true"><div class="ready-fill" id="ready-fill" style="width:0%"></div></div>
+    <p class="hint" id="ready-text">Generate a pack to start the checklist.</p>
+    <div id="checklist-out"></div>
+  </section>
+
+  <!-- 3. DESCRIPTION -->
+  <section class="card" id="description">
+    <h2><span class="step-num">3</span>Description builder</h2>
+    <p class="sub">First 2 lines matter most — they show in search. Fill what you have, copy the result.</p>
+    <label class="f" for="desc-summary">2-line summary <small>(leave empty and we write a starter line from your topic)</small></label>
+    <textarea id="desc-summary" placeholder="Is video mein aap seekhenge…"></textarea>
+    <div class="grid2">
+      <div>
+        <label class="f" for="desc-chapters">Chapters <small>(one per line)</small></label>
+        <textarea id="desc-chapters" placeholder="00:00 Intro&#10;01:20 Pehla step&#10;04:30 Result"></textarea>
+      </div>
+      <div>
+        <label class="f" for="desc-links">Links <small>(one per line, optional)</small></label>
+        <textarea id="desc-links" placeholder="Instagram: …&#10;Next video: …"></textarea>
+      </div>
+    </div>
+    <label class="f" for="desc-hashtags">Hashtags <small>(maximum 3 are used)</small></label>
+    <input type="text" id="desc-hashtags" placeholder="#hindi #tutorial #india" autocomplete="off" />
+    <div class="out-head"><b>Your description</b><span class="counter" id="desc-counter"></span>
+      <button class="copy-btn" type="button" data-copy="desc-out">Copy description</button></div>
+    <div class="output" id="desc-out">Generate a pack first — your description draft will appear here.</div>
+  </section>
+
+  <!-- 4. TAGS -->
+  <section class="card" id="tags">
+    <h2><span class="step-num">4</span>Tag builder</h2>
+    <p class="sub">Hinglish + Devanagari (हिंदी) spelling variants, with a true 500-character counter.</p>
+    <div class="out-head"><b>Your tags</b><span class="counter" id="tags-counter"></span>
+      <button class="copy-btn" type="button" data-copy="tags-out">Copy tags</button></div>
+    <div class="output" id="tags-out">Generate a pack first — tags will appear here.</div>
+    <div class="note"><b>Honest note:</b> tags have a minimal role today — they mainly help with spelling mistakes. Use them for Hinglish/Devanagari variants, save time, and put your real effort into title + thumbnail. Anyone selling “ranking tags” is overselling.</div>
+  </section>
+
+  <!-- 5. THUMBNAIL -->
+  <section class="card" id="thumbnail">
+    <h2><span class="step-num">5</span>Thumbnail small-size preview</h2>
+    <p class="sub">Upload your thumbnail image. It stays on your device — never uploaded anywhere. Check it at the tiny size viewers actually see.</p>
+    <label class="f" for="thumb-file">Choose thumbnail image</label>
+    <input type="file" id="thumb-file" accept="image/*" />
+    <p class="hint" id="thumb-text-check"></p>
+    <div class="thumb-sizes" id="thumb-sizes" hidden>
+      <figure class="thumb-box"><img id="thumb-big" alt="Your thumbnail at large size" /><figcaption>Large (desktop)</figcaption></figure>
+      <figure class="thumb-box"><img id="thumb-phone" alt="Your thumbnail at phone feed size" /><figcaption>Phone feed</figcaption></figure>
+      <figure class="thumb-box"><img id="thumb-small" alt="Your thumbnail at tiny sidebar size" /><figcaption>Tiny sidebar — can you still read it?</figcaption></figure>
+    </div>
+    <div class="note teal">Rule: 2–4 big words, one clear face/object, strong contrast. If the tiny preview is unreadable, make text bigger and remove extra things.</div>
+  </section>
+
+  <!-- 6. HOOK -->
+  <section class="card" id="hook">
+    <h2><span class="step-num">6</span>Hook checker + 30-second timer</h2>
+    <p class="sub">Paste the first lines you will speak. We estimate speaking time and check the promise.</p>
+    <label class="f" for="hook-script">Your first 30 seconds (script)</label>
+    <textarea id="hook-script" placeholder="Dosto, aaj main aapko mobile se video editing ka sabse aasan tarika bataunga. Ek galti jo sab karte hain, wo main end mein bataunga — video pura dekho."></textarea>
+    <p class="hint" id="hook-result">About 60–75 words ≈ 30 seconds at normal speaking pace.</p>
+    <div id="hook-checks"></div>
+    <div class="timer" id="timer" aria-live="off">0:30</div>
+    <div class="timer-btns">
+      <button class="btn small" type="button" id="timer-start">▶ Start 30s practice</button>
+      <button class="btn small ghost" type="button" id="timer-reset">Reset</button>
+    </div>
+    <p class="hint" style="text-align:center">Read your hook aloud before the timer ends. If you cannot, trim words.</p>
+  </section>
+
+  <!-- 7. MONETISATION -->
+  <section class="card" id="money">
+    <h2><span class="step-num">7</span>Monetisation gap calculator</h2>
+    <p class="sub">Type your own numbers from YouTube Studio. We show the exact gap — current rules and the new rules for new applicants from <b>1 Feb 2027</b>.</p>
+    <div class="grid3">
+      <div><label class="f" for="m-subs">Subscribers</label><input type="number" id="m-subs" min="0" inputmode="numeric" placeholder="e.g. 850" /></div>
+      <div><label class="f" for="m-hours">Watch-hours (last 12 months)</label><input type="number" id="m-hours" min="0" inputmode="numeric" placeholder="e.g. 2600" /></div>
+      <div><label class="f" for="m-shorts">Shorts views (last 90 days)</label><input type="number" id="m-shorts" min="0" inputmode="numeric" placeholder="e.g. 400000" /></div>
+    </div>
+    <div class="grid2">
+      <div><label class="f" for="m-uploads">Public uploads (last 90 days)</label><input type="number" id="m-uploads" min="0" inputmode="numeric" placeholder="e.g. 6" /></div>
+      <div style="align-self:end"><button class="btn" type="button" id="m-calc" style="width:100%">Calculate my gap</button></div>
+    </div>
+    <div id="money-out"><div class="empty">Your gap for fan funding, current ad rules, and 1 Feb 2027 rules will appear here.</div></div>
+    <p class="hint">Thresholds: fan funding 500 subs + 3 uploads/90 days + 3,000 watch-hours or 3M Shorts views. Ad revenue now: 1,000 subs + 4,000 hours or 10M Shorts views. From 1 Feb 2027, new applicants: 1,000 subs + 8,000 hours or 20M Shorts views. Always confirm in YouTube Studio — rules can change.</p>
+  </section>
+
+  <!-- 8. AUDIT -->
+  <section class="card" id="audit">
+    <h2><span class="step-num">8</span>Manual channel audit</h2>
+    <p class="sub">Paste your last 10 videos, one per line: <b>Title | views | days ago</b>. Only your own numbers — no scraping, no fake data.</p>
+    <label class="f" for="audit-input">Your last videos</label>
+    <textarea id="audit-input" style="min-height:130px" placeholder="Mobile se editing kaise karein | 12500 | 6&#10;5 galtiyan jo sab karte hain | 3200 | 13&#10;Mera daily vlog | 900 | 20"></textarea>
+    <button class="btn" type="button" id="audit-run" style="margin-top:12px">Audit my videos</button>
+    <div id="audit-out"><div class="empty">Median views, your outlier (best vs typical) videos, and title patterns will appear here.</div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card" id="faq">
+    <h2>Beginner FAQ</h2>
+    <details class="faq"><summary>Is it really 100% free?</summary>
+      <p>Yes. Every feature on this page is unlocked — no login, no signup, no paywall, no credits, no watermark, no API key. There is no paid tier in this tool.</p></details>
+    <details class="faq"><summary>Why is there no SEO score like 95/100?</summary>
+      <p>Because that number would be fake. No free tool has real YouTube search-volume data, so a score cannot predict ranking. Instead you get a transparent checklist: each check passes or needs fixing, with the reason written in simple words.</p></details>
+    <details class="faq"><summary>Why Hinglish titles?</summary>
+      <p>India searches in Roman Hinglish — “kaise” style typing is far more common than Devanagari in autocomplete research. Hinglish titles match how viewers actually type, while Hindi (Devanagari) and English modes are also available.</p></details>
+    <details class="faq"><summary>Do tags help ranking?</summary>
+      <p>Very little — YouTube itself says tags play a minimal role, mainly for misspellings. Our tag builder saves time and adds Hinglish + Devanagari spelling variants. Title and thumbnail matter far more.</p></details>
+    <details class="faq"><summary>Is my data uploaded or saved on a server?</summary>
+      <p>No server, no account. Your inputs are saved only in this browser on this device so you do not lose your pack, and the thumbnail image never leaves your device. Use Delete everything below to clear it all.</p></details>
+    <details class="faq"><summary>What does this tool NOT do?</summary>
+      <p>No search-volume or keyword-difficulty numbers, no competitor tracking or alerts, no trend alerts, no AI coach, no AI thumbnails or scripts, and no view/CTR promises. Those need paid data or a server — or would be dishonest to fake.</p></details>
+  </section>
+
+  <section class="card">
+    <h2>Your data on this device</h2>
+    <p class="sub">Inputs auto-save in this browser only. Start fresh anytime.</p>
+    <button class="btn danger" type="button" id="delete-all">Delete everything</button>
+    <p class="hint" id="delete-msg"></p>
+  </section>
+  </main>
+
+  <footer>
+    <p>PackKaro is an independent free tool. Not affiliated with, endorsed by, or connected to YouTube, Google, or vidIQ. Titles are templates based on proven formulas — edit them in your own voice, and only promise what your video delivers.</p>
+    <p>Built with TypeScript logic · JSON formula data · CSS design system · Python build script · HTML shell. No server, no API key.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script id="pack-data" type="application/json">{"checklist": [{"hint": "Aim for about 40–70 characters. Very long titles get cut on mobile.", "id": "title-length", "label": "Title length is easy to read"}, {"hint": "Put what people search for in the first half of the title.", "id": "keyword-early", "label": "Main topic words come early in the title"}, {"hint": "Check the phone preview — the first ~45 characters must carry the meaning.", "id": "mobile-preview", "label": "Title still makes sense when cut on mobile"}, {"hint": "Examples: 5 tips, kaise karein, 30 din result. Only promise what the video gives.", "id": "number-or-hook", "label": "Title has a number, question, or clear promise"}, {"hint": "A few capital words are fine. Full caps looks like spam.", "id": "no-caps-spam", "label": "No ALL-CAPS spam or too many symbols"}, {"hint": "Thumbnail text should not repeat the full title. Big and readable at small size.", "id": "thumb-text", "label": "Thumbnail text is 2–4 big words"}, {"hint": "Use the small preview below. If you cannot read it tiny, viewers cannot either.", "id": "thumb-readable", "label": "Thumbnail is readable at small size"}, {"hint": "First lines show in search. Write the topic + benefit there, not only links.", "id": "desc-first-lines", "label": "Description first 2 lines explain the video"}, {"hint": "Start at 00:00. Chapters help viewers jump to the part they want.", "id": "chapters", "label": "Chapters / timestamps added (for longer videos)"}, {"hint": "More hashtags do not help and can look spammy.", "id": "hashtags", "label": "Maximum 3 hashtags in description"}, {"hint": "Tags have a minimal role. Add Hinglish + Devanagari spellings, do not stuff.", "id": "tags-honest", "label": "Tags are honest spelling variants only"}, {"hint": "Say what viewer will get, and when the payoff comes. No long intro.", "id": "hook", "label": "First 30 seconds give a clear promise"}, {"hint": "Ask one easy question to start comments.", "id": "pinned", "label": "Pinned comment question ready"}, {"hint": "Send viewers to your next best related video.", "id": "end-screen", "label": "End screen / next video planned"}], "devanagariMap": {"aasan": "आसान", "aur": "और", "banana": "बनाना", "banaye": "बनाएं", "beginner": "बिगिनर", "best": "बेस्ट", "bina": "बिना", "business": "बिज़नेस", "chai": "चाय", "channel": "चैनल", "college": "कॉलेज", "dekho": "देखो", "din": "दिन", "editing": "एडिटिंग", "exam": "एग्जाम", "fitness": "फिटनेस", "free": "फ्री", "full": "फुल", "gain": "गेन", "galti": "गलती", "galtiyan": "गलतियाँ", "ghar": "घर", "growth": "ग्रोथ", "guide": "गाइड", "hindi": "हिंदी", "jankari": "जानकारी", "job": "जॉब", "kaise": "कैसे", "kamaye": "कमाएं", "karein": "करें", "karna": "करना", "ke": "के", "khana": "खाना", "kya": "क्या", "kyu": "क्यों", "kyun": "क्यों", "mein": "में", "minute": "मिनट", "mobile": "मोबाइल", "new": "नया", "online": "ऑनलाइन", "paisa": "पैसा", "paise": "पैसे", "par": "पर", "recipe": "रेसिपी", "result": "रिज़ल्ट", "sach": "सच", "samjho": "समझो", "school": "स्कूल", "se": "से", "seekho": "सीखो", "shuruaat": "शुरुआत", "study": "स्टडी", "subscribers": "सब्सक्राइबर्स", "tarika": "तरीका", "tips": "टिप्स", "video": "वीडियो", "views": "व्यूज़", "weight": "वेट"}, "formulas": {"english": [{"group": "How-to", "template": "How to Do {topic} — Step by Step Beginner Guide"}, {"group": "How-to", "template": "{Topic} in 5 Minutes (Full Beginner Guide)"}, {"group": "How-to", "template": "{Topic} From Zero — No Money Needed"}, {"group": "Mistake / Warning", "template": "5 Mistakes Everyone Makes in {topic}"}, {"group": "Mistake / Warning", "template": "Don't Make This {topic} Mistake! Watch First"}, {"group": "Mistake / Warning", "template": "Stop! Know This Truth Before Starting {topic}"}, {"group": "Result / Experiment", "template": "I Tried {topic} for 30 Days — Real Results"}, {"group": "Result / Experiment", "template": "Results From Day 1? The Truth About {topic}"}, {"group": "Result / Experiment", "template": "The Simple Formula for Fast {topic} Growth"}, {"group": "Curiosity", "template": "Nobody Tells You This About {topic}"}, {"group": "Curiosity", "template": "7 Secret {topic} Tips That Actually Work"}, {"group": "Curiosity", "template": "After This Video, {topic} Will Feel Easy"}, {"group": "Beginner / Full guide", "template": "{Topic} Beginner to Pro | Complete Guide"}, {"group": "Beginner / Full guide", "template": "My Biggest {topic} Mistake (Don't Repeat It)"}, {"group": "Beginner / Full guide", "template": "{Topic} in 2027 — What Actually Works?"}, {"group": "Beginner / Full guide", "template": "{Topic} Explained Simply | {niche}"}], "hindi": [{"group": "कैसे / How-to", "template": "{Topic} कैसे करें? स्टेप बाय स्टेप गाइड"}, {"group": "कैसे / How-to", "template": "{Topic} — सिर्फ़ 5 मिनट में सीखो"}, {"group": "कैसे / How-to", "template": "{Topic} | शुरुआत से अंत तक पूरी जानकारी"}, {"group": "गलती / चेतावनी", "template": "5 गलतियाँ जो {topic} में सब करते हैं"}, {"group": "गलती / चेतावनी", "template": "{Topic} में ये गलती मत करना! पहले ये देखो"}, {"group": "गलती / चेतावनी", "template": "रुको! {topic} शुरू करने से पहले ये सच जान लो"}, {"group": "रिज़ल्ट / प्रयोग", "template": "मैंने 30 दिन {topic} करके देखा — असली रिज़ल्ट"}, {"group": "रिज़ल्ट / प्रयोग", "template": "पहले दिन से फ़र्क? {topic} का सच"}, {"group": "रिज़ल्ट / प्रयोग", "template": "{Topic} में तेज़ ग्रोथ का आसान तरीका"}, {"group": "जिज्ञासा", "template": "कोई नहीं बताता: {topic} का असली तरीका"}, {"group": "जिज्ञासा", "template": "{Topic} के 7 सीक्रेट टिप्स जो सच में काम करते हैं"}, {"group": "जिज्ञासा", "template": "इस वीडियो के बाद {topic} आसान लगेगा"}, {"group": "शुरुआत / पूरी गाइड", "template": "{Topic} शुरुआत से प्रो तक | पूरी गाइड हिंदी में"}, {"group": "शुरुआत / पूरी गाइड", "template": "मेरी सबसे बड़ी गलती {topic} में (आप मत करना)"}, {"group": "शुरुआत / पूरी गाइड", "template": "{Topic} — 2027 में क्या काम करेगा? पूरी जानकारी"}, {"group": "शुरुआत / पूरी गाइड", "template": "{Topic} समझो आसान भाषा में | {niche} हिंदी"}], "hinglish": [{"group": "Kaise / How-to", "template": "{Topic} Kaise Karein? Step by Step Beginner Guide"}, {"group": "Kaise / How-to", "template": "{Topic} — Sirf 5 Minute Mein Seekho (Hindi Mein)"}, {"group": "Kaise / How-to", "template": "{Topic} | 0 Se Shuruaat, Bina Paise Ke"}, {"group": "Mistake / Warning", "template": "5 Galtiyan Jo {topic} Mein Sab Karte Hain"}, {"group": "Mistake / Warning", "template": "{Topic} Mein Ye Galti Mat Karna! Pehle Ye Dekho"}, {"group": "Mistake / Warning", "template": "Stop! {topic} Shuru Karne Se Pehle Ye Sach Jaan Lo"}, {"group": "Result / Experiment", "template": "Maine 30 Din {topic} Try Kiya — Asli Result"}, {"group": "Result / Experiment", "template": "Pehle Din Se Fark? {topic} Ka Sach Result"}, {"group": "Result / Experiment", "template": "{Topic} Mein Fast Growth Ka Simple Formula"}, {"group": "Curiosity", "template": "Koi Nahi Batata: {topic} Ka Asli Tarika"}, {"group": "Curiosity", "template": "{Topic} Ke 7 Secret Tips Jo Sach Mein Kaam Karte Hain"}, {"group": "Curiosity", "template": "Ye Video Ke Baad {topic} Easy Lagega"}, {"group": "Beginner / Full guide", "template": "{Topic} Beginner Se Pro Tak | Full Guide Hindi Mein"}, {"group": "Beginner / Full guide", "template": "Meri Sabse Badi Galti {topic} Mein (Aap Mat Karna)"}, {"group": "Beginner / Full guide", "template": "{Topic} — 2027 Mein Kya Kaam Karega? Poori Jankari"}, {"group": "Beginner / Full guide", "template": "{Topic} Samjho Aasan Bhasha Mein | {niche} Hindi"}]}, "hinglishWords": ["kaise", "karein", "mein", "hindi", "galti", "mat", "karna", "seekho", "bina", "paise", "aasan", "tarika", "sach", "dekho", "samjho", "shuruaat", "jankari", "kyu", "kyun", "kya", "aur", "ghar", "banana"], "monetisation": {"adsFrom2027": {"effectiveDate": "2027-02-01", "shortsViews90d": 20000000, "subs": 1000, "watchHours12mo": 8000}, "adsNow": {"shortsViews90d": 10000000, "subs": 1000, "watchHours12mo": 4000}, "fanTier": {"shortsViews90d": 3000000, "subs": 500, "uploads90d": 3, "watchHours12mo": 3000}}, "niches": ["Education / Study", "Tech / Mobile Tips", "Comedy / Entertainment", "Vlog / Daily Life", "Gaming", "Cooking / Food", "Fitness / Health", "Finance / Business", "Beauty / Fashion", "Motivation", "News / Facts", "Other"], "tagModifiers": {"english": ["how to", "step by step", "beginner guide", "tutorial", "tips", "full guide", "2027", "india"], "hindi": ["कैसे करें", "हिंदी में", "स्टेप बाय स्टेप", "पूरी जानकारी", "आसान तरीका", "हिंदी ट्यूटोरियल"], "hinglish": ["kaise karein", "hindi mein", "step by step", "beginner guide", "tips hindi", "full guide hindi", "aasan tarika", "2027", "india", "hindi tutorial"]}, "version": "1.0.0"}</script>
+<script>
+(()=>{var J=(e)=>e.trim().replace(/\s+/g," ").replace(/^./u,(t)=>t.toUpperCase()),K=(e)=>e.trim().replace(/\s+/g," ").replace(/^./u,(t)=>t.toLowerCase());function F(e,t=48){let s=e.trim();if(s.length<=t)return{text:s,truncated:!1};let i=s.slice(0,t),n=i.lastIndexOf(" ");return{text:(n>24?i.slice(0,n):i).trimEnd()+"…",truncated:!0}}function B(e,t,s){let i=e.trim().replace(/\s+/g," ");if(!i)return[];let n=new Set,a=[];for(let d of s){let l=d.template.replaceAll("{Topic}",J(i)).replaceAll("{topic}",K(i)).replaceAll("{niche}",t.split("/")[0].trim()),r=l.toLowerCase();if(n.has(r))continue;n.add(r);let u=F(l);a.push({group:d.group,title:l,chars:l.length,mobilePreview:u.text,truncated:u.truncated})}return a}function V(e,t){let s=e.trim(),i=[],n=s.length;i.push({id:"title-length",label:"Title length is easy to read",hint:"Aim for about 40–70 characters. Very long titles get cut on mobile.",status:n>=30&&n<=75?"pass":"fix",reason:n===0?"No title chosen yet.":`${n} characters${n>75?" — a bit long, mobile will cut it.":n<30?" — quite short, add the benefit or keyword.":" — good reading length."}`});let a=t.toLowerCase().split(/\s+/).filter((x)=>x.length>2),d=s.slice(0,Math.max(30,Math.floor(n*0.6))).toLowerCase(),l=a.length===0?!1:a.some((x)=>d.includes(x));i.push({id:"keyword-early",label:"Main topic words come early in the title",hint:"Put what people search for in the first half of the title.",status:l?"pass":"fix",reason:l?"Topic words appear early.":"Topic words are late or missing in the first half."});let r=F(s);i.push({id:"mobile-preview",label:"Title still makes sense when cut on mobile",hint:"The first ~48 characters must carry the meaning.",status:n>0&&(!r.truncated||r.text.length>=30)?"pass":"fix",reason:n===0?"Not checked yet — choose a title first.":r.truncated?`Mobile shows: “${r.text}”`:"Full title fits the mobile preview."});let u=/\d/.test(s)||s.includes("?")||/(kaise|how|secret|sach|galti|mistake|result|bina|free|कैसे|गलती|सच)/i.test(s);i.push({id:"number-or-hook",label:"Title has a number, question, or clear promise",hint:"Only promise what the video actually gives.",status:u?"pass":"fix",reason:u?"Clear hook found.":"Add a number, question, or clear benefit."});let g=s.replace(/[^A-Za-z]/g,""),m=g.length?g.replace(/[^A-Z]/g,"").length/g.length:0,b=(s.match(/[!?|🔥⭐]/gu)||[]).length;return i.push({id:"no-caps-spam",label:"No ALL-CAPS spam or too many symbols",hint:"A few capital words are fine. Full caps looks like spam.",status:n>0&&m<=0.45&&b<=3?"pass":"fix",reason:n===0?"Not checked yet — choose a title first.":m>0.45?"Too much ALL CAPS.":b>3?"Too many symbols/emojis.":"Clean and readable."}),i}function j(e){let t=[],s=e.summary.trim()||Z(e.topic,e.lang);if(t.push(s,""),e.chapters.trim())t.push(e.lang==="hindi"?"⏱ अध्याय (Chapters):":"⏱ Chapters:"),t.push(...e.chapters.trim().split(/\n+/).map((n)=>n.trim()).filter(Boolean)),t.push("");if(e.links.trim())t.push(e.lang==="hindi"?"\uD83D\uDD17 उपयोगी लिंक:":e.lang==="hinglish"?"\uD83D\uDD17 Useful links:":"\uD83D\uDD17 Useful links:"),t.push(...e.links.trim().split(/\n+/).map((n)=>n.trim()).filter(Boolean)),t.push("");let i=e.hashtags.trim().split(/[\s,]+/).filter(Boolean).slice(0,3).map((n)=>n.startsWith("#")?n:"#"+n.replace(/[^\p{L}\p{N}_]/gu,""));if(i.length)t.push(i.join(" "),"");if(e.channel.trim())t.push(e.lang==="hindi"?`वीडियो पसंद आए तो ${e.channel.trim()} को subscribe करें।`:e.lang==="hinglish"?`Video pasand aaye to ${e.channel.trim()} ko subscribe karein.`:`If this helped, subscribe to ${e.channel.trim()}.`);return t.join(`
+`).trim()}function Z(e,t){let s=e.trim()||"is topic";if(t==="hindi")return`इस वीडियो में आप ${s} के बारे में स्टेप बाय स्टेप सीखेंगे — आसान भाषा में, शुरुआत से अंत तक।`;if(t==="english")return`In this video you will learn ${s} step by step, in simple language from start to finish.`;return`Is video mein aap ${s} ke baare mein step by step seekhenge — aasan bhasha mein, shuruaat se end tak.`}function _(e,t){return e.toLowerCase().split(/\s+/).map((s)=>t[s]??s).join(" ")}function D(e){let t=e.topic.trim().replace(/\s+/g," ").toLowerCase(),s=[];if(t){if(s.push(t),e.lang!=="hindi"){let l=_(t,e.devanagariMap);if(l!==t)s.push(l,`${l} कैसे करें`,`${l} हिंदी में`)}for(let l of e.modifiers[e.lang])if(!t.endsWith(l))s.push(`${t} ${l}`);if(e.lang==="hindi")s.push(`${t} hindi`,`${t} kaise karein`);let d=t.split(" ").filter((l)=>l.length>2);if(d.length>1)s.push(d.join(" "))}if(e.channel.trim())s.push(e.channel.trim().toLowerCase());let i=new Set,n=[];for(let d of s){let l=d.toLowerCase();if(i.has(l)||!d)continue;if([...n,d].join(", ").length>500)continue;i.add(l),n.push(d)}let a=n.join(", ");return{tags:n,text:a,chars:a.length,over:a.length>500}}function S(e){let t=e.trim()?e.trim().split(/\s+/).length:0,s=Math.round(t/150*60),i=e.toLowerCase(),n=[{id:"hook-promise",label:"Clear promise in first lines",hint:"Say what the viewer will get.",status:/(seekh|milega|jan|samjh|learn|get|result|tarika|kaise|how|बताऊंगा|सीख)/i.test(i)?"pass":"fix",reason:""},{id:"hook-curiosity",label:"Curiosity / open loop",hint:"Give a reason to keep watching.",status:/(lekin|par |galti|sach|secret|last|end tak|but|mistake|truth|लेकिन|गलती|सच)/i.test(i)?"pass":"fix",reason:""},{id:"hook-payoff",label:"Payoff timing mentioned",hint:"Tell when the best part comes.",status:/(minute|second|end|last|aakhir|pehle|first|मिनट|आखिर)/i.test(i)?"pass":"fix",reason:""},{id:"hook-short",label:"Hook fits in ~30 seconds",hint:"About 60–75 words at normal speaking pace.",status:t>0&&s<=35?"pass":"fix",reason:t?`${t} words ≈ ${s} seconds at 150 wpm.`:"Paste your first lines."}];return{words:t,seconds:s,status:s<=30?"Good length":"Too long — trim it",checks:n}}var R=(e)=>e.toLocaleString("en-IN");function O(e,t){let s=(i,n,a,d,l)=>{let r=[];if(e.subs<n)r.push(`${R(n-e.subs)} more subscribers`);if(l!==void 0&&e.uploads90d<l)r.push(`${l-e.uploads90d} more public uploads in 90 days`);let u=e.watchHours>=a,g=e.shortsViews>=d;if(!u&&!g)r.push(`${R(a-e.watchHours)} more watch-hours (12 months) OR ${R(d-e.shortsViews)} more Shorts views (90 days)`);return{name:i,eligible:r.length===0,gaps:r}};return[s("Fan funding tier (500 subs)",t.fanTier.subs,t.fanTier.watchHours12mo,t.fanTier.shortsViews90d,t.fanTier.uploads90d),s("Ad revenue — current rules",t.adsNow.subs,t.adsNow.watchHours12mo,t.adsNow.shortsViews90d),s("Ad revenue — new applicants from 1 Feb 2027",t.adsFrom2027.subs,t.adsFrom2027.watchHours12mo,t.adsFrom2027.shortsViews90d)]}function U(e){let t=[];for(let s of e.split(/\n+/)){let i=s.trim();if(!i)continue;let n=i.split("|").map((a)=>a.trim());if(n.length>=2){let a=Number(n[1].replace(/[^0-9.]/g,"")),d=n[2]?Number(n[2].replace(/[^0-9.]/g,"")):null;if(Number.isFinite(a))t.push({title:n[0],views:a,daysAgo:d})}else{let a=Number(i.replace(/[^0-9.]/g,""));if(Number.isFinite(a)&&i.replace(/[^0-9]/g,""))t.push({title:`Video ${t.length+1}`,views:a,daysAgo:null})}}return t}function G(e,t){let s=e.length;if(!s)return{count:0,median:0,mean:0,best:null,worst:null,outliers:[],withNumberPct:0,withQuestionPct:0,hinglishPct:0,avgTitleChars:0};let i=[...e].sort((r,u)=>r.views-u.views),n=Math.floor(s/2),a=s%2?i[n].views:(i[n-1].views+i[n].views)/2,d=e.reduce((r,u)=>r+u.views,0)/s,l=(r)=>Math.round(e.filter(r).length/s*100);return{count:s,median:a,mean:d,best:i[s-1],worst:i[0],outliers:a>0?e.filter((r)=>r.views/a>=2).map((r)=>({title:r.title,views:r.views,ratio:Math.round(r.views/a*10)/10})).sort((r,u)=>u.ratio-r.ratio):[],withNumberPct:l((r)=>/\d/.test(r.title)),withQuestionPct:l((r)=>r.title.includes("?")),hinglishPct:l((r)=>t.some((u)=>r.title.toLowerCase().includes(u))),avgTitleChars:Math.round(e.reduce((r,u)=>r+u.title.length,0)/s)}}var w=JSON.parse(document.getElementById("pack-data").textContent||"{}"),o=(e)=>document.getElementById(e),I="packkaro-v1",M="hinglish",p=new Set;function v(e){let t=o("toast");t.textContent=e,t.classList.add("show"),setTimeout(()=>t.classList.remove("show"),2200)}async function Y(e,t){try{await navigator.clipboard.writeText(e),v(t+" copied ✓")}catch{let s=document.createElement("textarea");s.value=e,document.body.appendChild(s),s.select(),document.execCommand("copy"),s.remove(),v(t+" copied ✓")}}var h=(e)=>e.replace(/[&<>"']/g,(t)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[t]),c=(e)=>o(e).value,E=["topic","niche","channel","thumbtext","chosen-title","desc-summary","desc-chapters","desc-links","desc-hashtags","hook-script","m-subs","m-hours","m-shorts","m-uploads","audit-input"];function N(){try{let e={lang:M,manualDone:[...p]};for(let t of E)e[t]=c(t);localStorage.setItem(I,JSON.stringify(e))}catch{}}function X(){try{let e=localStorage.getItem(I);if(!e)return;let t=JSON.parse(e);for(let s of E){let i=o(s);if(i&&typeof t[s]==="string")i.value=t[s]}if(t.lang==="hindi"||t.lang==="english"||t.lang==="hinglish")P(t.lang);if(Array.isArray(t.manualDone))p=new Set(t.manualDone)}catch{}}function P(e){M=e,document.querySelectorAll("[data-lang]").forEach((t)=>t.setAttribute("aria-pressed",String(t.dataset.lang===e)))}function T(){let e=c("topic").trim(),t=o("topic-err");if(!e){t.hidden=!1,o("topic").focus();return}t.hidden=!0;let s=B(e,c("niche"),w.formulas[M]),i=`<p class="hint" style="margin-top:16px"><b>${s.length} title ideas</b> for “${h(e)}” — tap <b>Use this</b> to pick one, or copy and edit in your voice.</p>`,n="";for(let a of s){if(a.group!==n)i+=`<div class="group-label">${h(a.group)}</div>`,n=a.group;let d=c("chosen-title")===a.title;i+=`<div class="title-card${d?" chosen":""}">
+      <div class="title-row"><div class="title-text">${h(a.title)}</div>
+        <button class="copy-btn" type="button" data-copy-text="${h(a.title)}">Copy</button></div>
+      <div class="phone"><div class="thumb-ph">${h(c("thumbtext").trim()||"YOUR THUMBNAIL")}</div>
+        <div class="pv">${h(a.mobilePreview)}<small>${h(c("channel").trim()||"Your channel")} · mobile preview</small></div></div>
+      <div class="title-meta">
+        <span class="chip">${a.chars} characters</span>
+        ${a.truncated?'<span class="chip warn">cut on mobile — check preview</span>':'<span class="chip ok">fits mobile</span>'}
+        <button class="mark-btn" type="button" data-use-title="${h(a.title)}">${d?"✓ Chosen":"Use this title"}</button>
+      </div></div>`}o("titles-out").innerHTML=i,y()}function tt(){let e=c("chosen-title").trim(),t=c("topic").trim(),s=new Map(V(e,t).map((m)=>[m.id,m])),i=c("thumbtext").trim()?c("thumbtext").trim().split(/\s+/).length:0,n=c("desc-summary").trim(),a=c("desc-hashtags").trim()?c("desc-hashtags").trim().split(/[\s,]+/).filter(Boolean).length:0,d=S(c("hook-script")),l={"thumb-text":{id:"thumb-text",label:"",hint:"",status:i>=2&&i<=4?"pass":"fix",reason:i?`${i} word(s) — ${i<=4?"good, big and readable.":"too many, cut to 2–4 big words."}`:"Add 2–4 big thumbnail words above."},"desc-first-lines":{id:"desc-first-lines",label:"",hint:"",status:n.length>=40||t?"pass":"fix",reason:n?"Summary written.":t?"Starter summary auto-written from your topic — edit it to be specific.":"Generate a pack or write a 2-line summary."},hashtags:{id:"hashtags",label:"",hint:"",status:a>=1&&a<=3?"pass":"fix",reason:a?`${a} hashtag(s)${a>3?" — only first 3 are used.":"."}`:"No hashtags yet (optional, max 3) — or mark done to skip."},hook:{id:"hook",label:"",hint:"",status:d.words>0&&d.seconds<=35?"pass":"fix",reason:d.words?`${d.words} words ≈ ${d.seconds} seconds.`:"Paste your first lines in the Hook section."},"tags-honest":{id:"tags-honest",label:"",hint:"",status:t?"pass":"fix",reason:t?"Tags generated as honest spelling variants.":"Generate a pack to create tags."}},r=0,u=w.checklist.map((m)=>{let b=s.get(m.id)||l[m.id],x=!b,C=p.has(m.id),k=C?"done":b?b.status:"fix";if(k==="pass"||k==="done")r++;let z=k==="pass"||k==="done"?"✓":"!",Q=C?"Marked done by you.":b?b.reason:m.hint;return`<div class="check-item">
+      <span class="check-ico ${k}" aria-hidden="true">${z}</span>
+      <div class="check-body"><b>${h(m.label)}</b><span>${h(Q)}</span></div>
+      ${x||k==="fix"?`<button class="mark-btn" type="button" data-mark="${m.id}" aria-pressed="${C}">${C?"✓ Done":"Mark done"}</button>`:""}
+    </div>`}).join("");o("checklist-out").innerHTML=u;let g=w.checklist.length;o("ready-fill").style.width=Math.round(r/g*100)+"%",o("ready-text").textContent=e||t?`${r} of ${g} checks ready. Fix the “!” items, or mark done when you have handled them.`:"Generate a pack to start the checklist."}function et(){let e=c("topic").trim();if(!e&&!c("desc-summary").trim())return;let t=j({topic:e,summary:c("desc-summary"),chapters:c("desc-chapters"),links:c("desc-links"),hashtags:c("desc-hashtags"),channel:c("channel"),lang:M});o("desc-out").textContent=t,o("desc-counter").textContent=t.length+" characters";let s=D({topic:e,channel:c("channel"),lang:M,modifiers:w.tagModifiers,devanagariMap:w.devanagariMap});o("tags-out").textContent=s.text||"Type a topic to build tags.";let i=o("tags-counter");i.textContent=`${s.chars} / 500 characters · ${s.tags.length} tags`,i.classList.toggle("over",s.over)}function st(){let e=c("thumbtext").trim()?c("thumbtext").trim().split(/\s+/).length:0;o("thumb-text-check").textContent=e?`Thumbnail text: ${e} word(s) — ${e>=2&&e<=4?"perfect size range ✓":e<2?"add one more word for clarity":"too many words, cut to 2–4 big words"}.`:"Tip: type your thumbnail text in step 1 to check its word count."}function it(){let e=c("hook-script"),t=S(e);o("hook-result").textContent=t.words?`${t.words} words ≈ ${t.seconds} seconds at normal pace — ${t.status}.`:"About 60–75 words ≈ 30 seconds at normal speaking pace.",o("hook-checks").innerHTML=e.trim()?t.checks.map((s)=>`<div class="check-item"><span class="check-ico ${s.status}">${s.status==="pass"?"✓":"!"}</span>
+     <div class="check-body"><b>${h(s.label)}</b><span>${h(s.reason||s.hint)}</span></div></div>`).join(""):""}function q(){let e=(s)=>Math.max(0,Number(c(s))||0),t=O({subs:e("m-subs"),watchHours:e("m-hours"),shortsViews:e("m-shorts"),uploads90d:e("m-uploads")},w.monetisation);o("money-out").innerHTML=t.map((s)=>`<div class="tier${s.eligible?" ok":""}">
+    <b>${s.eligible?"✅":"\uD83C\uDFAF"} ${h(s.name)}</b>
+    ${s.eligible?"<p class='hint' style='margin:4px 0 0'>You meet these numbers. Apply/check status in YouTube Studio → Earn.</p>":`<ul>${s.gaps.map((i)=>`<li>Need ${h(i)}</li>`).join("")}</ul>`}
+  </div>`).join("")+'<div class="note teal">Plan tip: if you are close to 4,000 hours, applying before 1 Feb 2027 keeps you under current rules for new applicants. Do not buy watch-hours or subs — that risks your channel.</div>'}function W(){let e=U(c("audit-input"));if(!e.length){v("Paste at least 3 videos: Title | views | days ago");return}let t=G(e,w.hinglishWords),s=(i)=>Math.round(i).toLocaleString("en-IN");o("audit-out").innerHTML=`
+    <p class="hint" style="margin-top:14px">Based on <b>${t.count} videos you pasted</b> — small sample, so treat patterns as hints, not proof.</p>
+    <div class="stat-grid">
+      <div class="stat"><div class="v">${s(t.median)}</div><div class="k">Median views (typical video)</div></div>
+      <div class="stat"><div class="v">${s(t.mean)}</div><div class="k">Average views</div></div>
+      <div class="stat"><div class="v">${t.withNumberPct}%</div><div class="k">Titles with a number</div></div>
+      <div class="stat"><div class="v">${t.hinglishPct}%</div><div class="k">Titles with Hinglish words</div></div>
+      <div class="stat"><div class="v">${t.avgTitleChars}</div><div class="k">Avg title characters</div></div>
+      <div class="stat"><div class="v">${t.withQuestionPct}%</div><div class="k">Titles with a question</div></div>
+    </div>
+    ${t.best?`<div class="tier ok"><b>\uD83C\uDFC6 Best: ${h(t.best.title)}</b><p class="hint" style="margin:4px 0 0">${s(t.best.views)} views${t.median?` — ${(t.best.views/t.median).toFixed(1)}× your typical video. Make a part 2 / similar topic.`:""}</p></div>`:""}
+    ${t.outliers.length?`<div class="tier"><b>Outliers (2×+ your median)</b><ul>${t.outliers.map((i)=>`<li>${h(i.title)} — ${s(i.views)} views (${i.ratio}× median)</li>`).join("")}</ul></div>`:"<p class='hint'>No video is 2× your median yet — consistency + packaging will find your outlier.</p>"}
+    ${t.worst&&t.count>2?`<p class="hint">Weakest: “${h(t.worst.title)}” (${s(t.worst.views)} views). Compare its title/thumbnail with your best — that gap is your lesson.</p>`:""}`}function y(){tt(),et(),st(),it(),N()}var L=null,f=30;function H(){let e=o("timer");e.textContent=`0:${String(Math.max(0,f)).padStart(2,"0")}`,e.classList.toggle("over",f<=0)}function A(){if(L!==null)clearInterval(L),L=null;o("timer-start").textContent="▶ Start 30s practice"}function nt(){let e=o("niche");e.innerHTML=w.niches.map((t)=>`<option>${h(t)}</option>`).join(""),X(),document.querySelectorAll("[data-lang]").forEach((t)=>t.addEventListener("click",()=>{if(P(t.dataset.lang),c("topic").trim())T();y()})),o("generate").addEventListener("click",()=>{if(T(),c("topic").trim())v("Your free pack is ready ✓")}),o("topic").addEventListener("keydown",(t)=>{if(t.key==="Enter")T()});for(let t of E)o(t).addEventListener("input",y);if(document.addEventListener("click",(t)=>{let s=t.target,i=s.closest("[data-copy]");if(i){Y(o(i.dataset.copy).textContent||"","Copied");return}let n=s.closest("[data-copy-text]");if(n){Y(n.dataset.copyText||"","Title");return}let a=s.closest("[data-use-title]");if(a){o("chosen-title").value=a.dataset.useTitle||"",T(),o("checklist").scrollIntoView({behavior:"smooth",block:"start"}),v("Title chosen — check the checklist ✓");return}let d=s.closest("[data-mark]");if(d){let l=d.dataset.mark;if(p.has(l))p.delete(l);else p.add(l);y()}}),o("thumb-file").addEventListener("change",(t)=>{let s=t.target.files?.[0];if(!s)return;let i=URL.createObjectURL(s);for(let n of["thumb-big","thumb-phone","thumb-small"])o(n).src=i;if(o("thumb-sizes").hidden=!1,!p.has("thumb-readable"))p.add("thumb-readable");y(),v("Thumbnail loaded — check the tiny preview")}),o("timer-start").addEventListener("click",()=>{if(L!==null){A();return}if(f<=0)f=30;o("timer-start").textContent="⏸ Pause",L=window.setInterval(()=>{if(f--,H(),f<=0)A(),v("30 seconds over — did your hook fit?")},1000)}),o("timer-reset").addEventListener("click",()=>{A(),f=30,H()}),o("m-calc").addEventListener("click",()=>{q(),N()}),o("audit-run").addEventListener("click",()=>{W(),N()}),o("delete-all").addEventListener("click",()=>{try{localStorage.removeItem(I)}catch{}for(let t of E)o(t).value="";p=new Set,P("hinglish"),o("titles-out").innerHTML='<div class="empty">Your 16 title ideas will appear here, grouped by formula, with a mobile preview showing exactly what viewers see.</div>',o("desc-out").textContent="Generate a pack first — your description draft will appear here.",o("tags-out").textContent="Generate a pack first — tags will appear here.",o("money-out").innerHTML='<div class="empty">Your gap for fan funding, current ad rules, and 1 Feb 2027 rules will appear here.</div>',o("audit-out").innerHTML='<div class="empty">Median views, your outlier (best vs typical) videos, and title patterns will appear here.</div>',o("thumb-sizes").hidden=!0,A(),f=30,H(),y(),o("delete-msg").textContent="Everything deleted from this browser. Fresh start ✓",v("Deleted everything ✓")}),H(),c("topic").trim())T();else y();if(c("m-subs")||c("m-hours"))q();if(c("audit-input").trim())W()}nt();})();
+
+</script>
+</body>
+</html>
